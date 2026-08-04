@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Tom's Internet Guide",
+  "short_name": "Tom's Guide",
+  "description": "Learn how internet accounts, privacy, permissions, passwords, subscriptions, and scams work.",
+  "lang": "en-US",
+  "start_url": "./?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#f3f7fb",
+  "theme_color": "#0d2a4c",
+  "categories": ["education", "lifestyle", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "./screenshots/phone-home.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Tom's Internet Guide home screen on a phone" },
+    { "src": "./screenshots/desktop-home.png", "sizes": "1440x1000", "type": "image/png", "form_factor": "wide", "label": "Tom's Internet Guide dashboard on a computer" }
+  ],
+  "shortcuts": [
+    { "name": "Continue Learning", "short_name": "Lessons", "description": "Open the lesson list", "url": "./?view=lessons", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Practice a Scenario", "short_name": "Practice", "description": "Practice a real internet safety decision", "url": "./?view=practice", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Safety Center", "short_name": "Safety", "description": "Review the stop, check, verify routine", "url": "./?view=safety", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "name": "Dashboard loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Install banner visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Manifest linked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Install guide opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Install guide closes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "All lessons listed",
+      "passed": true,
+      "detail": "10"
+    },
+    {
+      "name": "Lesson opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Lesson completion available",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Quiz feedback appears",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Scenario feedback appears",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Text size applies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "High contrast applies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Helper answers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Service worker registers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Offline reload works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile menu visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile nav opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile nav closes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No horizontal overflow",
+      "passed": true,
+      "detail": "390"
+    },
+    {
+      "name": "Mobile install sheet fits",
+      "passed": true,
+      "detail": "{'x': 0, 'y': 494.40625, 'width': 390, 'height': 349.59375}"
+    },
+    {
+      "name": "Shortcut route works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No mobile console errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No mobile page errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No desktop console errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No desktop page errors",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "console_errors": [],
+  "page_errors": []
+}

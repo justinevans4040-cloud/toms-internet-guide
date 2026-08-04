@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+dist-electron/
+*.appx
+*.msix
+*.appxupload
+*.msixupload
+*.pfx
+*.p12
+*.key
