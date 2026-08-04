@@ -97,7 +97,7 @@ def compose_poster(size: tuple[int, int]) -> Image.Image:
     bbox = draw.textbbox((0, 0), title, font=font_title)
     tw = bbox[2] - bbox[0]
     draw.text(((w - tw) // 2, int(h * 0.52)), title, fill=(255, 255, 255), font=font_title)
-    sub = "$5.99 lifetime  ·  No ads  ·  No account"
+    sub = "No ads  ·  No account  ·  All lessons included"
     bbox = draw.textbbox((0, 0), sub, font=font_sub)
     sw = bbox[2] - bbox[0]
     draw.text(((w - sw) // 2, int(h * 0.58)), sub, fill=(180, 210, 235), font=font_sub)

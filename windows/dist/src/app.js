@@ -41,6 +41,8 @@ const queryView = new URLSearchParams(location.search).get('view');
 if (queryView && ['home','lessons','practice','quizzes','safety','tools','progress','settings','help'].includes(queryView)) ui.view = queryView;
 
 function isStandalone() {
+  // Microsoft Store build runs inside Electron and is always installed
+  if (/electron/i.test(navigator.userAgent)) return true;
   return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
 function isIos() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }

@@ -16,5 +16,6 @@ dist-electron/
 # Windows packaging
 windows/node_modules/
 windows/build/
+windows/build-fresh/
 windows/windows/
 store-submission/packages/*.appx
