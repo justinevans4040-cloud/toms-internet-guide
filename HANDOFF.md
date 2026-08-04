@@ -31,12 +31,21 @@ Folder: https://drive.google.com/drive/folders/1r-HODX0RdmgEpX0L_usRR-kPFtrF_gVO
 
 Drive title: **Tom's Internet Guide - Complete Release v1.1**
 
+## Store offer (locked)
+
+- **$5.99** lifetime · no ads · no account · updates included · lessons local in package
+
+## Partner Center pack
+
+See [`store-submission/`](./store-submission/) — listing copy, license, age-ratings guidance, cert notes, and Store-sized screenshots/logos.
+
 ## Resume checklist
 
 1. Confirm Microsoft Partner Center identity / publisher matches what Codex embedded (do not re-guess).
-2. Add or restore the Windows APPX/MSIX packaging workflow so GitHub Actions (Windows runner) builds `.appx` / `.msix`.
-3. Do **not** upload to Partner Center until the package is built on Windows.
-4. Keep the Store build local-content / paid; no public free website.
+2. Build/sign the Windows Store package (`.msix` / `.appx`) — **required before drag-and-drop submit**.
+3. Upload package + paste materials from `store-submission/` in Partner Center.
+4. Do **not** submit for certification until Packages validates.
+5. Keep the Store build local-content / paid; no public free website.
 
 ## Related local copies (not all pushed)
 

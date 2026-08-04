@@ -1,0 +1,4 @@
+01-desktop-dashboard-1920x1080.png | Home dashboard with lessons and progress
+02-desktop-home-1920x1080.png | Tom's Internet Guide on a Windows desktop
+03-quiz-helper-1920x1080.png | Lesson quiz and course helper
+04-product-design-1920x1080.png | Product design overview
