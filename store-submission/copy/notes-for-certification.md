@@ -5,9 +5,14 @@ Paste into Partner Center → Submission options → Notes for certification (�
 ```
 Tom's Internet Guide is a paid educational Windows app ($5.99 lifetime, no ads, no account, no IAP).
 
+Publisher: ForgeFront Systems
+Identity: ForgeFrontSystems.Tomsinternetguide / CN=8E906094-1F36-496B-A889-858E25A1FCB3
+
 All lessons, quizzes, and practice scenarios are included locally in the package. There is no public free website required to use the course content.
 
 No sign-in is required. Progress and accessibility preferences are stored on-device only.
+
+Restricted capability: runFullTrust — Electron desktop host that loads local offline lesson content. No admin elevation beyond standard full-trust Store packaging.
 
 To test:
 1. Install the submitted package.

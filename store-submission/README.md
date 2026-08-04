@@ -29,22 +29,21 @@ Everything Partner Center needs for listing copy, pricing answers, age ratings, 
 
 | Item | Status |
 |------|--------|
+| Microsoft identity | Ready — see `MICROSOFT_IDENTITY.md` |
 | Listing text | Ready |
 | Pricing answers ($5.99 lifetime) | Ready |
 | Age ratings guidance | Ready |
 | License terms | Ready |
 | Screenshots (Desktop) | Ready |
 | Store logos | Ready |
-| `.msix` / `.appx` package | **Blocked** — still must be built/signed for Store |
+| `.appx` package | Ready locally — `packages/ForgeFrontSystems.Tomsinternetguide_1.1.0.0_x64.appx` |
 
-**Do not submit** until Packages validates a Store package.
-
-## Drag-and-drop once package exists
+## Drag-and-drop now
 
 1. Open Partner Center → product → submission  
 2. Pricing & availability → Paid **$5.99**, no trial  
 3. Properties / age ratings from checklist  
 4. Store listing → paste `copy/listing-en-US.md` + upload `images/`  
-5. Packages → drag the `.msix` / `.msixbundle` / `.appx`  
-6. Notes for certification → paste from `copy/notes-for-certification.md`  
+5. Packages → drag `packages/ForgeFrontSystems.Tomsinternetguide_1.1.0.0_x64.appx`  
+6. Declare **runFullTrust** if asked; paste `copy/notes-for-certification.md`  
 7. Submit for certification  

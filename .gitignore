@@ -12,3 +12,9 @@ dist-electron/
 *.pfx
 *.p12
 *.key
+
+# Windows packaging
+windows/node_modules/
+windows/build/
+windows/windows/
+store-submission/packages/*.appx

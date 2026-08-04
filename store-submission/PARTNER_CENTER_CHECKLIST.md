@@ -70,16 +70,21 @@ Expected rating band: typically **Everyone** / low age (exact IARC result depend
 
 Pasteable guide: `copy/age-ratings-answers.md`
 
-## 4. Packages (blocker until built)
+## 4. Packages
 
-Drag-and-drop needs a Store package:
+Drag this file into Partner Center → Packages:
 
-- Preferred: **`.msix` / `.msixbundle` / `.appx`** signed for Store (Codex path)  
-- Or: EXE/MSI Store path with **silent install**
+`store-submission/packages/ForgeFrontSystems.Tomsinternetguide_1.1.0.0_x64.appx`
 
-**Current status:** no `.msix`/`.appx` in this repo yet. Do not submit until the Windows builder package is attached.
+Identity embedded (matches Product identity page):
 
-When you have the file: Packages page → upload → wait for validation → set language **English (United States)**.
+- Name: `ForgeFrontSystems.Tomsinternetguide`
+- Publisher: `CN=8E906094-1F36-496B-A889-858E25A1FCB3`
+- Publisher display name: `ForgeFront Systems`
+- Version: `1.1.0.0` (x64)
+- Unsigned Store build (Partner Center signs)
+
+Also declare restricted capability **`runFullTrust`** in Submission options (Electron host).
 
 ## 5. Store listings (English — United States)
 
