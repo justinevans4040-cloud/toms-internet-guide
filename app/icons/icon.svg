@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tom's Internet Guide">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d2a4c"/><stop offset="1" stop-color="#1769e0"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<path d="M256 76 390 126v104c0 92-56 161-134 206-78-45-134-114-134-206V126Z" fill="#eef6ff" opacity=".98"/>
+<path d="M184 156h144v46h-48v154h-48V202h-48Z" fill="#0d2a4c"/>
+<circle cx="174" cy="344" r="16" fill="#21c7f6"/><circle cx="338" cy="344" r="16" fill="#21c7f6"/>
+<path d="M190 344h132" stroke="#21c7f6" stroke-width="12" stroke-linecap="round"/>
+</svg>
