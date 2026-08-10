@@ -1,0 +1,80 @@
+{
+  "id": "./",
+  "name": "Tom's Internet Guide",
+  "short_name": "Tom's Guide",
+  "description": "A private, offline-capable internet safety learning app for Tom.",
+  "lang": "en-US",
+  "start_url": "./?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "any",
+  "background_color": "#f3f7fb",
+  "theme_color": "#0d2a4c",
+  "categories": [
+    "education",
+    "lifestyle",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Continue Learning",
+      "short_name": "Lessons",
+      "description": "Open the lesson list",
+      "url": "./?view=lessons",
+      "icons": [
+        {
+          "src": "./icons/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Practice a Scenario",
+      "short_name": "Practice",
+      "description": "Practice a real internet safety decision",
+      "url": "./?view=practice",
+      "icons": [
+        {
+          "src": "./icons/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Safety Center",
+      "short_name": "Safety",
+      "description": "Review the stop, check, verify routine",
+      "url": "./?view=safety",
+      "icons": [
+        {
+          "src": "./icons/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "version": "1.2.0"
+}
