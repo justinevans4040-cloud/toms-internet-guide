@@ -1,37 +1,31 @@
-from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 import shutil
 
-root = Path(r"C:\Users\justi\toms-internet-guide")
-generated = Path(
-    r"C:\Users\justi\.cursor\projects\c-Users-justi-toms-internet-guide\assets\tom-avatar-store.png"
-)
+from PIL import Image, ImageDraw, ImageFont
 
-branding = root / "store-submission/images/branding"
-out_logo = root / "store-submission/images/logos"
-out_shot = root / "store-submission/images/screenshots"
-branding.mkdir(parents=True, exist_ok=True)
+root = Path(__file__).resolve().parent.parent
+branding = root / "store-submission" / "images" / "branding"
+out_logo = root / "store-submission" / "images" / "logos"
+out_shot = root / "store-submission" / "images" / "screenshots"
 out_logo.mkdir(parents=True, exist_ok=True)
 out_shot.mkdir(parents=True, exist_ok=True)
 
-# Canonical avatar for Store + future package
-dest_avatar = branding / "tom-avatar.png"
-shutil.copy2(generated, dest_avatar)
-# Also keep a copy where app assets live for later packaging
-app_avatar = root / "source/src/assets/tom-avatar-store.png"
-shutil.copy2(generated, app_avatar)
+avatar_path = branding / "tom-avatar.png"
+if not avatar_path.is_file():
+    raise FileNotFoundError(f"Missing canonical Store avatar: {avatar_path}")
 
-avatar = Image.open(dest_avatar).convert("RGBA")
+avatar = Image.open(avatar_path).convert("RGBA")
 dash = Image.open(
-    root / "Screenshots and Design References/Tom's Internet Guide - Desktop Dashboard.png"
+    root / "Screenshots and Design References" / "Tom's Internet Guide - Desktop Dashboard.png"
 ).convert("RGB")
 quiz = Image.open(
-    root / "Screenshots and Design References/Tom's Internet Guide - Quiz and Course Helper.png"
+    root / "Screenshots and Design References" / "Tom's Internet Guide - Quiz and Course Helper.png"
 ).convert("RGB")
-home = Image.open(root / "source/screenshots/desktop-home.png").convert("RGB")
+home = Image.open(root / "source" / "screenshots" / "desktop-home.png").convert("RGB")
 concept = Image.open(
     root
-    / "Screenshots and Design References/Tom's Internet Guide - Selected Product Design Concept.png"
+    / "Screenshots and Design References"
+    / "Tom's Internet Guide - Selected Product Design Concept.png"
 ).convert("RGB")
 
 bg = (13, 42, 76)
@@ -119,13 +113,13 @@ for name, img in [
 ]:
     cover_to(img, (1920, 1080)).save(out_shot / name)
 
-# remove debug crops if present
-debug = root / "store-submission/images/_debug"
+# Remove debug crops if present.
+debug = root / "store-submission" / "images" / "_debug"
 if debug.exists():
     shutil.rmtree(debug)
 
-print("avatar:", dest_avatar)
+print("avatar:", avatar_path)
 print("logos:")
-for p in sorted(out_logo.glob("*.png")):
-    im = Image.open(p)
-    print(f"  {im.size} {p.name}")
+for path in sorted(out_logo.glob("*.png")):
+    image = Image.open(path)
+    print(f"  {image.size} {path.name}")
