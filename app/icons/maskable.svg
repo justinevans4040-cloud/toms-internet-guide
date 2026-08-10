@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tom's Internet Guide">
+<rect width="512" height="512" fill="#0d2a4c"/>
+<circle cx="256" cy="256" r="190" fill="#1769e0"/>
+<path d="M256 112 362 152v82c0 73-44 127-106 162-62-35-106-89-106-162v-82Z" fill="#f5fbff"/>
+<path d="M198 176h116v38h-39v122h-39V214h-38Z" fill="#0d2a4c"/>
+<circle cx="190" cy="334" r="12" fill="#21c7f6"/><circle cx="322" cy="334" r="12" fill="#21c7f6"/><path d="M204 334h104" stroke="#21c7f6" stroke-width="10" stroke-linecap="round"/>
+</svg>
