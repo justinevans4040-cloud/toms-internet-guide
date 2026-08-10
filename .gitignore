@@ -4,6 +4,8 @@ Thumbs.db
 *.log
 .env
 .env.*
+*.local
+
 dist-electron/
 *.appx
 *.msix
@@ -11,7 +13,12 @@ dist-electron/
 *.msixupload
 *.pfx
 *.p12
+*.pem
+*.cer
+*.crt
 *.key
+*.keystore
+*.jks
 
 # Windows packaging
 windows/node_modules/
