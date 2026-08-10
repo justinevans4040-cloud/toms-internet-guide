@@ -1,49 +1,48 @@
-# Microsoft Store submission pack
+# Microsoft Store Submission Assets
 
-Everything Partner Center needs for listing copy, pricing answers, age ratings, license/privacy text, and Store-sized images.
+This directory contains the listing copy, identity records, certification notes, and artwork used for Tom's Internet Guide in Microsoft Partner Center.
 
-## Locked product offer
+## Product offer
 
-- **$5.99** one-time  
-- **Lifetime access**  
-- **No ads**  
-- **No account**  
-- **Updates included**  
-- Lessons **local in package** (no public free website)
+- USD $5.99 one-time purchase
+- Lifetime access
+- No advertising
+- No application account required
+- Updates included
+- Core lessons included with the application
 
-## Folders
+## Release identity
 
-| Path | Use |
-|------|-----|
-| `PARTNER_CENTER_CHECKLIST.md` | Fill Partner Center page-by-page |
-| `copy/listing-en-US.md` | Paste Store listing text |
-| `copy/license-terms.md` | Required license terms |
-| `copy/privacy-policy.md` | Optional hostable policy (not required if “no personal info transmitted”) |
-| `copy/age-ratings-answers.md` | Questionnaire guidance |
-| `copy/notes-for-certification.md` | Cert notes |
-| `images/branding/tom-avatar.png` | New Store Tom avatar (replaceable) |
-| `images/screenshots/` | 4× 1920×1080 Desktop screenshots |
-| `images/logos/` | 300×300 tile, 1:1 box art, 2:3 poster |
+The authoritative Partner Center identity is recorded in [`MICROSOFT_IDENTITY.md`](./MICROSOFT_IDENTITY.md). The processed package and release status are recorded under [`../deployment/microsoft-store/`](../deployment/microsoft-store/).
 
-## Ready vs blocked
+## Contents
 
-| Item | Status |
-|------|--------|
-| Microsoft identity | Ready — see `MICROSOFT_IDENTITY.md` |
-| Listing text | Ready |
-| Pricing answers ($5.99 lifetime) | Ready |
-| Age ratings guidance | Ready |
-| License terms | Ready |
-| Screenshots (Desktop) | Ready |
-| Store logos | Ready |
-| `.appx` package | Ready locally — `packages/ForgeFrontSystems.Tomsinternetguide_1.1.0.0_x64.appx` |
+| Path | Purpose |
+|---|---|
+| `MICROSOFT_IDENTITY.md` | Partner Center package identity |
+| `PARTNER_CENTER_CHECKLIST.md` | Historical submission field checklist |
+| `copy/listing-en-US.md` | English Store listing copy |
+| `copy/license-terms.md` | Product license terms |
+| `copy/privacy-policy.md` | Product privacy statement |
+| `copy/age-ratings-answers.md` | Age-rating questionnaire record |
+| `copy/notes-for-certification.md` | Certification notes |
+| `images/branding/tom-avatar.png` | Canonical Store avatar |
+| `images/screenshots/` | Store screenshots |
+| `images/logos/` | Store tile, box-art, poster, and package artwork |
+| `packages/README.md` | Processed APPX identity, SHA-256, and package verification record |
 
-## Drag-and-drop now
+## Artwork generation
 
-1. Open Partner Center → product → submission  
-2. Pricing & availability → Paid **$5.99**, no trial  
-3. Properties / age ratings from checklist  
-4. Store listing → paste `copy/listing-en-US.md` + upload `images/`  
-5. Packages → drag `packages/ForgeFrontSystems.Tomsinternetguide_1.1.0.0_x64.appx`  
-6. Declare **runFullTrust** if asked; paste `copy/notes-for-certification.md`  
-7. Submit for certification  
+Store artwork can be regenerated from repository assets with:
+
+```bash
+python store-submission/_generate_assets.py
+```
+
+The script uses only repository-relative paths. Pillow is required for image generation.
+
+## Processed release
+
+Microsoft Partner Center successfully processed the version `1.1.0.0` submission on August 7, 2026. The APPX binary is not committed to Git; its exact SHA-256 and embedded identity are retained in the package and deployment records.
+
+Current application development is version `1.2.0` under `app/`. A future Store update must use the existing Partner Center identity, increment the package version, and be verified as a new artifact before submission.
