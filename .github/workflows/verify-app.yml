@@ -1,0 +1,104 @@
+name: Verify Application
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'app/**'
+      - '.github/workflows/verify-app.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'app/**'
+      - '.github/workflows/verify-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify v1.2 application shell
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in app/src/*.js app/sw.js; do
+            node --check "$file"
+          done
+
+      - name: Validate JSON documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e "JSON.parse(require('fs').readFileSync('app/version.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('app/manifest.webmanifest','utf8'))"
+
+      - name: Verify application shell files
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+
+          root = Path('app')
+          sw = (root / 'sw.js').read_text(encoding='utf-8')
+          match = re.search(r"const APP_SHELL_PATHS = \[(.*?)\];", sw, re.S)
+          if not match:
+              raise SystemExit('APP_SHELL_PATHS was not found in app/sw.js')
+
+          paths = re.findall(r"['\"](\./[^'\"]*)['\"]", match.group(1))
+          if not paths:
+              raise SystemExit('No application shell paths were found')
+
+          missing = []
+          for relative in paths:
+              if relative == './':
+                  continue
+              target = root / relative.removeprefix('./')
+              if not target.is_file():
+                  missing.append(relative)
+
+          if missing:
+              raise SystemExit('Missing application shell files: ' + ', '.join(missing))
+
+          print(f'Verified {len(paths)} application shell entries')
+
+      - name: Verify version consistency
+        shell: python
+        run: |
+          from pathlib import Path
+          import json
+          import re
+
+          version = json.loads(Path('app/version.json').read_text(encoding='utf-8'))['version']
+          manifest = json.loads(Path('app/manifest.webmanifest').read_text(encoding='utf-8'))['version']
+          html = Path('app/index.html').read_text(encoding='utf-8')
+          sw = Path('app/sw.js').read_text(encoding='utf-8')
+          config = Path('app/src/app-config.js').read_text(encoding='utf-8')
+
+          html_match = re.search(r'meta name="app-version" content="([^"]+)"', html)
+          sw_match = re.search(r"const APP_VERSION = '([^']+)'", sw)
+          config_match = re.search(r"const APP_VERSION = '([^']+)'", config)
+
+          values = {
+              'version.json': version,
+              'manifest.webmanifest': manifest,
+              'index.html': html_match.group(1) if html_match else None,
+              'sw.js': sw_match.group(1) if sw_match else None,
+              'app-config.js': config_match.group(1) if config_match else None,
+          }
+          if len(set(values.values())) != 1:
+              raise SystemExit('Version mismatch: ' + repr(values))
+
+          print('Version consistency verified:', version)
