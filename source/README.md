@@ -1,37 +1,30 @@
-# Tom's Internet Guide 1.1.0
+# Tom's Internet Guide — Version 1.1 Source Snapshot
 
-A responsive, installable learning app that explains internet accounts, privacy, permissions, passwords, scams, cookies, subscriptions, and safe online decisions in plain language.
+This directory preserves the application source used for the 1.1 release line and related Microsoft Store packaging work.
 
-## What works
+It is retained for release provenance and regression comparison. **Current application development is version 1.2.0 under the repository root `app/` directory.**
 
-- Ten complete lessons with progress tracking
-- Lesson quizzes with explanations
-- Five real-life safety scenarios
-- Read-aloud controls and adjustable speech speed
-- Large text, high contrast, and reduced motion
-- Offline course helper based on local lesson content
+## Version 1.1 capabilities
+
+- ten lessons with progress tracking
+- lesson quizzes with explanations
+- five real-life safety scenarios
+- read-aloud controls with adjustable speech speed
+- large text, high contrast, and reduced motion
+- offline course-reference helper
 - Android, Fire tablet, iPhone, iPad, and desktop installation guidance
 - Progressive Web App installation and offline operation
-- Local-only progress storage; no account or paid API
+- local-only progress storage
 
-## Run locally
+## Historical build commands
 
 ```bash
 npm run dev -- --host 0.0.0.0 --port 4173
-```
-
-## Build
-
-```bash
 npm run build
 ```
 
-The `dist` folder is the deploy-ready HTTPS package. Upload its **contents** to a static HTTPS host such as GitHub Pages.
+The generated `dist` directory was used as the deployable HTTPS package for this release line.
 
-## Phone installation
+## Release relationship
 
-See `PHONE_INSTALL_README.txt`. Phone installation requires an HTTPS website. Opening `index.html` directly from a ZIP does not enable the service worker or Home Screen installation.
-
-## Windows
-
-Use `Install-Toms-Internet-Guide-Windows-v1.1.cmd` from the final delivery package. It installs without administrator access and creates Desktop and Start Menu shortcuts.
+The processed Microsoft Store package is version `1.1.0.0`. Its exact identity, artifact hash, and Partner Center processing status are recorded under `deployment/microsoft-store/`.
