@@ -6,6 +6,11 @@ on:
     paths:
       - 'android-free/**'
       - '.github/workflows/build-android-free-v1-1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'android-free/**'
+      - '.github/workflows/build-android-free-v1-1.yml'
   workflow_dispatch:
 
 permissions:
