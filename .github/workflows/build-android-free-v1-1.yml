@@ -1,0 +1,65 @@
+name: Build Tom's Internet Guide Free Android 1.1
+
+on:
+  push:
+    branches: [android-free-v1-1]
+    paths:
+      - 'android-free/**'
+      - '.github/workflows/build-android-free-v1-1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Package preserved Store 1.1 source
+        run: |
+          rm -rf android-free/app/src/main/assets android-free/app/src/main/res/drawable
+          mkdir -p android-free/app/src/main/assets android-free/app/src/main/res/drawable
+          cp source/index.html android-free/app/src/main/assets/
+          cp source/manifest.webmanifest android-free/app/src/main/assets/
+          cp source/sw.js android-free/app/src/main/assets/
+          cp -R source/src android-free/app/src/main/assets/
+          cp -R source/icons android-free/app/src/main/assets/
+          cp source/icons/icon-512.png android-free/app/src/main/res/drawable/tom_icon.png
+
+      - name: Verify free isolated wrapper
+        run: node android-free/verify_free_build.mjs
+
+      - name: Build signed direct-install APK
+        working-directory: android-free
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Name and checksum package
+        run: |
+          mkdir -p android-free/delivery
+          cp android-free/app/build/outputs/apk/debug/app-debug.apk android-free/delivery/Toms-Internet-Guide-Free-v1.1-Android.apk
+          cd android-free/delivery
+          sha256sum Toms-Internet-Guide-Free-v1.1-Android.apk > SHA256.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Toms-Internet-Guide-Free-v1.1-Android
+          path: android-free/delivery/
+          if-no-files-found: error
+          retention-days: 30
