@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.forgefrontsystems.tomsinternetguidefree'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.forgefrontsystems.tomsinternetguide.free'
+        minSdk 23
+        targetSdk 35
+        versionCode 110
+        versionName '1.1-free'
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.direct'
+            versionNameSuffix '-direct'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
