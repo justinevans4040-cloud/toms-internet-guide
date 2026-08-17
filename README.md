@@ -71,3 +71,6 @@ Tom's Internet Guide does not require a ForgeFront Systems account. Core learnin
 ## License
 
 Proprietary software. Copyright © 2026 ForgeFront Systems.
+
+## Repository Operations Template
+This repository follows the standard operating files: STATUS.md, ROADMAP.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, GOVERNANCE.md, and REPO_TEMPLATE.md.
